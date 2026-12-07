@@ -1,17 +1,17 @@
 # Falcon Training — Coach Walkthrough
 
-Static share page for the coach review walkthrough video.
+Public static share page for the coach review walkthrough video.
 
-## Files
+## Share URLs (public repo)
 
-- `index.html` — video player with clickable chapter jumps
-- `coach-review-walkthrough.mp4` — labeled walkthrough (~3 min, 1280×720)
-- `chapters.json` — chapter timestamps and titles
+- **Player page (jsDelivr):** https://cdn.jsdelivr.net/gh/Dr-Mazz/falcon-training-coach-walkthrough@main/index.html
+- **Player page (raw.githack):** https://raw.githack.com/Dr-Mazz/falcon-training-coach-walkthrough/main/index.html
+- **Repo:** https://github.com/Dr-Mazz/falcon-training-coach-walkthrough
+
+The page loads `chapters.json` and assembles the MP4 from `video-chunks/` when a direct `.mp4` file is not present.
 
 ## Local preview
 
 ```bash
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
-
-Open `http://127.0.0.1:8080/`.
