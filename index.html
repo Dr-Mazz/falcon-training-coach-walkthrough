@@ -190,6 +190,13 @@
       font-weight: 600;
     }
 
+    #download-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    #download-link:hover { text-decoration: underline; }
+
     .status {
       margin-top: 0.75rem;
       min-height: 1.25rem;
@@ -216,7 +223,7 @@
     <div class="stage">
       <section aria-label="Walkthrough video">
         <div class="player-shell">
-          <video id="player" controls playsinline preload="metadata" src="coach-review-walkthrough.mp4">
+          <video id="player" controls playsinline preload="metadata">
             Your browser does not support HTML5 video.
           </video>
         </div>
@@ -224,8 +231,9 @@
           <span id="duration">~3 min</span>
           <span>1280×720</span>
           <span>Silent UI capture</span>
+          <a id="download-link" href="#" download="coach-review-walkthrough.mp4" hidden>Download MP4</a>
         </div>
-        <p class="status" id="status" aria-live="polite"></p>
+        <p class="status" id="status" aria-live="polite">Loading video…</p>
       </section>
 
       <aside class="chapters" aria-label="Chapters">
@@ -244,8 +252,10 @@
     const list = document.getElementById("chapter-list");
     const status = document.getElementById("status");
     const durationEl = document.getElementById("duration");
+    const downloadLink = document.getElementById("download-link");
     let chapters = [];
     let activeIndex = -1;
+    let objectUrl = null;
 
     function formatTime(seconds) {
       const s = Math.max(0, Math.floor(Number(seconds) || 0));
@@ -316,15 +326,59 @@
       });
     }
 
+    function attachVideoSource(url, { revoke } = {}) {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrl = revoke ? url : null;
+      player.src = url;
+      downloadLink.href = url;
+      downloadLink.hidden = false;
+      status.textContent = "Video ready — press play or jump a chapter";
+    }
+
+    async function loadDirectMp4() {
+      const res = await fetch("coach-review-walkthrough.mp4", { method: "HEAD" });
+      if (!res.ok) throw new Error("direct mp4 missing");
+      attachVideoSource("coach-review-walkthrough.mp4");
+    }
+
+    async function loadChunkedMp4() {
+      status.textContent = "Assembling video…";
+      const manifestRes = await fetch("video-chunks/manifest.json");
+      if (!manifestRes.ok) throw new Error("Could not load video manifest");
+      const manifest = await manifestRes.json();
+      const parts = [];
+      for (let i = 0; i < manifest.chunks.length; i++) {
+        status.textContent = "Assembling video… " + (i + 1) + "/" + manifest.chunks.length;
+        const partRes = await fetch(manifest.chunks[i]);
+        if (!partRes.ok) throw new Error("Missing video chunk " + manifest.chunks[i]);
+        parts.push(await partRes.text());
+      }
+      const binary = atob(parts.join(""));
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const blob = new Blob([bytes], { type: manifest.mime || "video/mp4" });
+      attachVideoSource(URL.createObjectURL(blob), { revoke: true });
+    }
+
+    async function loadVideo() {
+      try {
+        await loadDirectMp4();
+      } catch (_) {
+        await loadChunkedMp4();
+      }
+    }
+
     player.addEventListener("timeupdate", syncActiveFromTime);
     player.addEventListener("seeked", syncActiveFromTime);
 
-    fetch("chapters.json")
-      .then((res) => {
+    Promise.all([
+      loadVideo(),
+      fetch("chapters.json").then((res) => {
         if (!res.ok) throw new Error("Could not load chapters.json");
         return res.json();
-      })
-      .then((data) => {
+      }),
+    ])
+      .then(([, data]) => {
         chapters = Array.isArray(data.chapters) ? data.chapters : [];
         if (data.durationSec) {
           durationEl.textContent = formatTime(data.durationSec) + " total";
@@ -333,7 +387,7 @@
         if (chapters.length) setActive(0);
       })
       .catch((err) => {
-        status.textContent = err.message || "Failed to load chapters";
+        status.textContent = err.message || "Failed to load walkthrough";
       });
   </script>
 </body>
