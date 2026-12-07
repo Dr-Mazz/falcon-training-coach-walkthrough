@@ -1,0 +1,17 @@
+{
+  "mime": "video/mp4",
+  "encoding": "base64",
+  "chunks": [
+    "video-chunks/part-000.b64.txt",
+    "video-chunks/part-001.b64.txt",
+    "video-chunks/part-002.b64.txt",
+    "video-chunks/part-003.b64.txt",
+    "video-chunks/part-004.b64.txt",
+    "video-chunks/part-005.b64.txt",
+    "video-chunks/part-006.b64.txt",
+    "video-chunks/part-007.b64.txt",
+    "video-chunks/part-008.b64.txt",
+    "video-chunks/part-009.b64.txt"
+  ],
+  "bytes": 3453077
+}
