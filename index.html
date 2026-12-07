@@ -253,6 +253,9 @@
     const status = document.getElementById("status");
     const durationEl = document.getElementById("duration");
     const downloadLink = document.getElementById("download-link");
+    // Absolute CDN base so the page also works when opened via htmlpreview / mirrors.
+    const ASSET_BASE = "https://cdn.jsdelivr.net/gh/Dr-Mazz/falcon-training-coach-walkthrough@main/";
+    const asset = (path) => ASSET_BASE + path.replace(/^\//, "");
     let chapters = [];
     let activeIndex = -1;
     let objectUrl = null;
@@ -336,20 +339,21 @@
     }
 
     async function loadDirectMp4() {
-      const res = await fetch("coach-review-walkthrough.mp4", { method: "HEAD" });
+      const url = asset("coach-review-walkthrough.mp4");
+      const res = await fetch(url, { method: "HEAD" });
       if (!res.ok) throw new Error("direct mp4 missing");
-      attachVideoSource("coach-review-walkthrough.mp4");
+      attachVideoSource(url);
     }
 
     async function loadChunkedMp4() {
       status.textContent = "Assembling video…";
-      const manifestRes = await fetch("video-chunks/manifest.json");
+      const manifestRes = await fetch(asset("video-chunks/manifest.json"));
       if (!manifestRes.ok) throw new Error("Could not load video manifest");
       const manifest = await manifestRes.json();
       const parts = [];
       for (let i = 0; i < manifest.chunks.length; i++) {
         status.textContent = "Assembling video… " + (i + 1) + "/" + manifest.chunks.length;
-        const partRes = await fetch(manifest.chunks[i]);
+        const partRes = await fetch(asset(manifest.chunks[i]));
         if (!partRes.ok) throw new Error("Missing video chunk " + manifest.chunks[i]);
         parts.push(await partRes.text());
       }
@@ -373,7 +377,7 @@
 
     Promise.all([
       loadVideo(),
-      fetch("chapters.json").then((res) => {
+      fetch(asset("chapters.json")).then((res) => {
         if (!res.ok) throw new Error("Could not load chapters.json");
         return res.json();
       }),
