@@ -1,0 +1,120 @@
+{
+  "durationSec": 177.79,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "chapters": [
+    {
+      "t": 0,
+      "title": "Falcon Training \u2014 Coach Walkthrough",
+      "subtitle": "TITLE"
+    },
+    {
+      "t": 4.51,
+      "title": "Login \u2014 coach sign-in",
+      "subtitle": "COACH"
+    },
+    {
+      "t": 9,
+      "title": "Roster / Dashboard",
+      "subtitle": "COACH"
+    },
+    {
+      "t": 23.94,
+      "title": "Program calendar builder",
+      "subtitle": "COACH"
+    },
+    {
+      "t": 38.3,
+      "title": "Workout editor \u00b7 complex sets",
+      "subtitle": "COACH"
+    },
+    {
+      "t": 49.39,
+      "title": "Complex set structures (superset / specialty)",
+      "subtitle": "COACH"
+    },
+    {
+      "t": 56.4,
+      "title": "Exercise demos & cues",
+      "subtitle": "COACH"
+    },
+    {
+      "t": 65.32,
+      "title": "Weight-room kiosk",
+      "subtitle": "COACH"
+    },
+    {
+      "t": 74.41,
+      "title": "Analytics & exports",
+      "subtitle": "COACH"
+    },
+    {
+      "t": 88.97,
+      "title": "Messaging & leaderboards",
+      "subtitle": "COACH"
+    },
+    {
+      "t": 101.76,
+      "title": "Sign out \u2014 switching to athlete",
+      "subtitle": "TRANSITION"
+    },
+    {
+      "t": 105.07,
+      "title": "Login \u2014 athlete sign-in",
+      "subtitle": "ATHLETE"
+    },
+    {
+      "t": 109.12,
+      "title": "Athlete Today + readiness",
+      "subtitle": "ATHLETE"
+    },
+    {
+      "t": 121.27,
+      "title": "Workout logger",
+      "subtitle": "ATHLETE"
+    },
+    {
+      "t": 125.51,
+      "title": "One-tap log chips",
+      "subtitle": "ATHLETE"
+    },
+    {
+      "t": 133.51,
+      "title": "Plates & warm-ups",
+      "subtitle": "ATHLETE"
+    },
+    {
+      "t": 140.59,
+      "title": "Rest timer",
+      "subtitle": "ATHLETE"
+    },
+    {
+      "t": 145.15,
+      "title": "Complex set chrome (athlete view)",
+      "subtitle": "ATHLETE"
+    },
+    {
+      "t": 149.2,
+      "title": "Progress \u00b7 e1RM & PRs",
+      "subtitle": "ATHLETE"
+    },
+    {
+      "t": 157.01,
+      "title": "Athlete boards & feed",
+      "subtitle": "ATHLETE"
+    },
+    {
+      "t": 165.08,
+      "title": "Offline status badge",
+      "subtitle": "ATHLETE",
+      "note": "offline banner visible"
+    },
+    {
+      "t": 173.19,
+      "title": "End \u2014 coach review package",
+      "subtitle": "CLOSE"
+    }
+  ]
+}
