@@ -1,0 +1,56 @@
+name: Assemble walkthrough video
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Decode chunked MP4
+        run: |
+          python3 <<'PY'
+          import base64
+          from pathlib import Path
+          manifest = Path("video-chunks/manifest.json")
+          import json
+          data = json.loads(manifest.read_text())
+          parts = [Path(p).read_text().strip() for p in data["chunks"]]
+          raw = base64.b64decode("".join(parts))
+          out = Path("coach-review-walkthrough.mp4")
+          out.write_bytes(raw)
+          print(f"wrote {out} ({len(raw)} bytes)")
+          assert len(raw) == data.get("bytes", len(raw))
+          PY
+
+      - name: Commit MP4 if missing or changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add coach-review-walkthrough.mp4
+          if git diff --cached --quiet; then
+            echo "No MP4 changes"
+          else
+            git commit -m "Add assembled coach-review-walkthrough.mp4"
+            git push
+          fi
+
+      - name: Publish/replace release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 coach-review-walkthrough.mp4 --clobber
+          else
+            gh release create v1.0.0 coach-review-walkthrough.mp4 \
+              --title "Coach walkthrough video" \
+              --notes "Falcon Training coach review walkthrough MP4"
+          fi
