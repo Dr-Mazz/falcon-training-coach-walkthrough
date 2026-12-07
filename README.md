@@ -2,16 +2,25 @@
 
 Public static share page for the coach review walkthrough video.
 
-## Share URLs (public repo)
+## Best share URLs (verified unauthenticated)
 
-- **Player page (jsDelivr):** https://cdn.jsdelivr.net/gh/Dr-Mazz/falcon-training-coach-walkthrough@main/index.html
-- **Player page (raw.githack):** https://raw.githack.com/Dr-Mazz/falcon-training-coach-walkthrough/main/index.html
-- **Repo:** https://github.com/Dr-Mazz/falcon-training-coach-walkthrough
+### Direct video (plays/downloads, no login)
 
-The page loads `chapters.json` and assembles the MP4 from `video-chunks/` when a direct `.mp4` file is not present.
+- https://cdn.jsdelivr.net/gh/Dr-Mazz/falcon-training-coach-walkthrough@main/coach-review-walkthrough.mp4
+- https://raw.githubusercontent.com/Dr-Mazz/falcon-training-coach-walkthrough/main/coach-review-walkthrough.mp4
+- https://github.com/Dr-Mazz/falcon-training-coach-walkthrough/releases/download/v1.0.0/coach-review-walkthrough.mp4
 
-## Local preview
+### Player page (chapters)
 
-```bash
-python3 -m http.server 8080 --bind 127.0.0.1
-```
+- https://htmlpreview.github.io/?https://github.com/Dr-Mazz/falcon-training-coach-walkthrough/blob/main/index.html
+- Repo blob: https://github.com/Dr-Mazz/falcon-training-coach-walkthrough/blob/main/index.html
+
+GitHub Pages is **not** enabled yet. After Settings → Pages → Deploy from a branch → `main` / root (or GitHub Actions), the Pages URL will be:
+
+- https://dr-mazz.github.io/falcon-training-coach-walkthrough/
+
+## Repo
+
+https://github.com/Dr-Mazz/falcon-training-coach-walkthrough (public)
+
+Note: `Dr-Mazz/falcon-coach-walkthrough` remains private — the Cursor `gh` integration token cannot change visibility (GitHub App limitation). Make that repo public in Settings if you want the original name/URL.
